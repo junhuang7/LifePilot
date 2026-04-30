@@ -19,38 +19,124 @@
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1600px;
             margin: 0 auto;
         }
 
         header {
             text-align: center;
             color: white;
-            margin-bottom: 30px;
+            margin-bottom: 20px;
         }
 
         header h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
+            font-size: 2em;
+            margin-bottom: 5px;
         }
 
         header p {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+
+        /* Main Layout Grid */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            grid-template-rows: auto 1fr;
+            gap: 20px;
+            height: calc(100vh - 180px);
+        }
+
+        /* Current Task - Center Top */
+        .current-task-section {
+            grid-column: 2;
+            grid-row: 1;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .current-task-title {
+            color: #667eea;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .current-task-display {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .current-task-name {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .current-task-meta {
             font-size: 1.1em;
             opacity: 0.9;
+        }
+
+        .next-task-preview {
+            font-size: 0.9em;
+            color: #666;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .no-task-message {
+            color: #999;
+            font-style: italic;
+            padding: 40px;
+        }
+
+        /* Calendar - Left Side */
+        .calendar-section {
+            grid-column: 1;
+            grid-row: 1 / 3;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow-y: auto;
+        }
+
+        .calendar-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        /* Right Side Content */
+        .right-content {
+            grid-column: 2;
+            grid-row: 2;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
         }
 
         .section {
             background: white;
             border-radius: 15px;
             padding: 25px;
-            margin-bottom: 20px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
         }
 
         .section h2 {
             color: #667eea;
             margin-bottom: 20px;
-            font-size: 1.8em;
+            font-size: 1.5em;
         }
 
         /* Questionnaire Styles */
@@ -238,26 +324,44 @@
 
         /* Calendar Styles */
         .calendar-grid {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 10px;
-            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
 
         .calendar-day {
             background: #f8f9fa;
             border-radius: 8px;
-            padding: 10px;
-            min-height: 120px;
+            padding: 12px;
+            transition: transform 0.2s;
+        }
+
+        .calendar-day:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .calendar-day.today {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            border-left: 4px solid #667eea;
         }
 
         .calendar-day-header {
             font-weight: 600;
             color: #667eea;
-            margin-bottom: 10px;
-            text-align: center;
-            border-bottom: 2px solid #667eea;
-            padding-bottom: 5px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .calendar-day-name {
+            font-size: 1.1em;
+        }
+
+        .calendar-day-date {
+            font-size: 0.9em;
+            color: #999;
         }
 
         .calendar-task {
@@ -267,6 +371,12 @@
             border-radius: 5px;
             margin-bottom: 5px;
             font-size: 0.85em;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .calendar-task:hover {
+            opacity: 0.9;
         }
 
         .calendar-task-name {
@@ -276,6 +386,14 @@
         .calendar-task-time {
             font-size: 0.8em;
             opacity: 0.9;
+        }
+
+        .calendar-day-summary {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 5px;
+            padding-top: 5px;
+            border-top: 1px solid #ddd;
         }
 
         .unscheduled-section {
@@ -300,17 +418,41 @@
         }
 
         /* Responsive Design */
+        @media (max-width: 1200px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto auto auto;
+                height: auto;
+            }
+
+            .current-task-section {
+                grid-column: 1;
+                grid-row: 1;
+            }
+
+            .calendar-section {
+                grid-column: 1;
+                grid-row: 2;
+                max-height: 400px;
+            }
+
+            .right-content {
+                grid-column: 1;
+                grid-row: 3;
+            }
+        }
+
         @media (max-width: 768px) {
             .todo-input-group {
                 grid-template-columns: 1fr;
             }
 
-            .calendar-grid {
-                grid-template-columns: repeat(2, 1fr);
+            header h1 {
+                font-size: 1.5em;
             }
 
-            header h1 {
-                font-size: 1.8em;
+            .current-task-name {
+                font-size: 1.5em;
             }
         }
 
@@ -335,84 +477,97 @@
             <p>Your Daily Decision Assistant - Make Life Easier</p>
         </header>
 
-        <!-- Questionnaire Section -->
-        <div class="section">
-            <h2>📋 Tell Us About Your Day</h2>
-            <div class="question-group">
-                <label for="mood">How do you feel today?</label>
-                <select id="mood">
-                    <option value="">Select your mood...</option>
-                    <option value="energetic">⚡ Energetic</option>
-                    <option value="tired">😴 Tired</option>
-                    <option value="stressed">😰 Stressed</option>
-                    <option value="unmotivated">😐 Unmotivated</option>
-                </select>
-            </div>
-
-            <div class="question-group">
-                <label for="goal">What is your main goal today?</label>
-                <select id="goal">
-                    <option value="">Select your goal...</option>
-                    <option value="study">📚 Study</option>
-                    <option value="work">💼 Work</option>
-                    <option value="health">🏃 Health</option>
-                    <option value="money">💰 Money</option>
-                    <option value="social">👥 Social Life</option>
-                </select>
-            </div>
-
-            <div class="question-group">
-                <label for="time">How much time do you have?</label>
-                <select id="time">
-                    <option value="">Select available time...</option>
-                    <option value="15min">⏱️ 15 minutes</option>
-                    <option value="1hr">⏰ 1 hour</option>
-                    <option value="halfday">🕐 Half day</option>
-                    <option value="fullday">📅 Full day</option>
-                </select>
-            </div>
-
-            <div class="question-group">
-                <label for="budget">What is your budget?</label>
-                <select id="budget">
-                    <option value="">Select your budget...</option>
-                    <option value="low">💵 Low</option>
-                    <option value="medium">💵💵 Medium</option>
-                    <option value="flexible">💵💵💵 Flexible</option>
-                </select>
-            </div>
-
-            <button class="btn" onclick="generatePlan()">Generate My Plan</button>
-
-            <div id="recommendation" class="recommendation">
-                <h3>✨ Your Personalized Plan</h3>
-                <p id="recommendationText"></p>
-                <div class="life-score">
-                    Life Ease Score: <span id="lifeScore">0</span>/100
+        <div class="main-layout">
+            <!-- Calendar Section - Left Side -->
+            <div class="calendar-section">
+                <h2>📅 Today's Schedule</h2>
+                <div id="calendar" class="calendar-grid"></div>
+                <div id="unscheduled" class="unscheduled-section" style="display: none;">
+                    <h3>📌 Unscheduled Tasks</h3>
+                    <div id="unscheduledList"></div>
                 </div>
             </div>
-        </div>
 
-        <!-- Todo List Section -->
-        <div class="section">
-            <h2>✅ My Tasks</h2>
-            <div class="todo-input-group">
-                <input type="text" id="taskName" placeholder="Task name...">
-                <input type="number" id="taskTime" placeholder="Time (min)" min="1">
-                <input type="date" id="taskDeadline">
-                <button class="btn btn-add" onclick="addTask()">Add Task</button>
+            <!-- Current Task - Center Top -->
+            <div class="current-task-section">
+                <div class="current-task-title">🎯 Current Task</div>
+                <div id="currentTaskDisplay">
+                    <div class="no-task-message">No active task. Add tasks below to get started!</div>
+                </div>
             </div>
 
-            <div id="taskList" class="task-list"></div>
-        </div>
+            <!-- Right Content Area -->
+            <div class="right-content">
+                <!-- Todo List Section -->
+                <div class="section">
+                    <h2>✅ My Tasks</h2>
+                    <div class="todo-input-group">
+                        <input type="text" id="taskName" placeholder="Task name...">
+                        <input type="number" id="taskTime" placeholder="Time (min)" min="1">
+                        <input type="date" id="taskDeadline">
+                        <button class="btn btn-add" onclick="addTask()">Add Task</button>
+                    </div>
 
-        <!-- Calendar Section -->
-        <div class="section">
-            <h2>📅 Weekly Calendar</h2>
-            <div id="calendar" class="calendar-grid"></div>
-            <div id="unscheduled" class="unscheduled-section" style="display: none;">
-                <h3>📌 Unscheduled Tasks</h3>
-                <div id="unscheduledList"></div>
+                    <div id="taskList" class="task-list"></div>
+                </div>
+
+                <!-- Questionnaire Section -->
+                <div class="section">
+                    <h2>📋 Tell Us About Your Day</h2>
+                    <div class="question-group">
+                        <label for="mood">How do you feel today?</label>
+                        <select id="mood">
+                            <option value="">Select your mood...</option>
+                            <option value="energetic">⚡ Energetic</option>
+                            <option value="tired">😴 Tired</option>
+                            <option value="stressed">😰 Stressed</option>
+                            <option value="unmotivated">😐 Unmotivated</option>
+                        </select>
+                    </div>
+
+                    <div class="question-group">
+                        <label for="goal">What is your main goal today?</label>
+                        <select id="goal">
+                            <option value="">Select your goal...</option>
+                            <option value="study">📚 Study</option>
+                            <option value="work">💼 Work</option>
+                            <option value="health">🏃 Health</option>
+                            <option value="money">💰 Money</option>
+                            <option value="social">👥 Social Life</option>
+                        </select>
+                    </div>
+
+                    <div class="question-group">
+                        <label for="time">How much time do you have?</label>
+                        <select id="time">
+                            <option value="">Select available time...</option>
+                            <option value="15min">⏱️ 15 minutes</option>
+                            <option value="1hr">⏰ 1 hour</option>
+                            <option value="halfday">🕐 Half day</option>
+                            <option value="fullday">📅 Full day</option>
+                        </select>
+                    </div>
+
+                    <div class="question-group">
+                        <label for="budget">What is your budget?</label>
+                        <select id="budget">
+                            <option value="">Select your budget...</option>
+                            <option value="low">💵 Low</option>
+                            <option value="medium">💵💵 Medium</option>
+                            <option value="flexible">💵💵💵 Flexible</option>
+                        </select>
+                    </div>
+
+                    <button class="btn" onclick="generatePlan()">Generate My Plan</button>
+
+                    <div id="recommendation" class="recommendation">
+                        <h3>✨ Your Personalized Plan</h3>
+                        <p id="recommendationText"></p>
+                        <div class="life-score">
+                            Life Ease Score: <span id="lifeScore">0</span>/100
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -431,6 +586,7 @@
         document.addEventListener('DOMContentLoaded', function() {
             renderTasks();
             renderCalendar();
+            renderCurrentTask();
         });
 
         // Generate personalized plan
@@ -490,7 +646,7 @@
             };
 
             const recommendation = timeAdvice[time] + recommendations[mood][goal] + " " + budgetAdvice[budget];
-            
+
             // Calculate Life Ease Score
             const score = calculateLifeScore(mood, time, tasks.length);
 
@@ -562,6 +718,7 @@
             clearInputs();
             renderTasks();
             renderCalendar();
+            renderCurrentTask();
         }
 
         function editTask(id) {
@@ -581,6 +738,7 @@
                 saveTasks();
                 renderTasks();
                 renderCalendar();
+                renderCurrentTask();
             }
         }
 
@@ -593,6 +751,33 @@
             }
             saveTasks();
             renderTasks();
+        }
+
+        function renderCurrentTask() {
+            const currentTaskDisplay = document.getElementById('currentTaskDisplay');
+            
+            if (tasks.length === 0) {
+                currentTaskDisplay.innerHTML = '<div class="no-task-message">No active task. Add tasks below to get started!</div>';
+                return;
+            }
+
+            const currentTask = tasks[0];
+            const nextTask = tasks.length > 1 ? tasks[1] : null;
+
+            currentTaskDisplay.innerHTML = `
+                <div class="current-task-display">
+                    <div class="current-task-name">${currentTask.name}</div>
+                    <div class="current-task-meta">
+                        ⏱️ ${currentTask.time} minutes
+                        ${currentTask.deadline ? `| 📅 Due: ${formatDate(currentTask.deadline)}` : ''}
+                    </div>
+                </div>
+                ${nextTask ? `
+                    <div class="next-task-preview">
+                        <strong>Next:</strong> ${nextTask.name} (${nextTask.time} min)
+                    </div>
+                ` : ''}
+            `;
         }
 
         function renderTasks() {
@@ -629,11 +814,12 @@
             
             // Get current week
             const today = new Date();
+            const todayStr = today.toISOString().split('T')[0];
             const currentDay = today.getDay();
             const monday = new Date(today);
             monday.setDate(today.getDate() - currentDay + (currentDay === 0 ? -6 : 1));
             
-            const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+            const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
             const weekDates = [];
             
             for (let i = 0; i < 7; i++) {
@@ -642,23 +828,30 @@
                 weekDates.push(date);
             }
 
-            // Render calendar days
+            // Render calendar days (vertical list showing today's schedule)
             calendar.innerHTML = weekDates.map((date, index) => {
                 const dateStr = date.toISOString().split('T')[0];
                 const dayTasks = tasks.filter(t => t.deadline === dateStr);
+                const isToday = dateStr === todayStr;
+                const totalTime = dayTasks.reduce((sum, task) => sum + task.time, 0);
                 
                 return `
-                    <div class="calendar-day">
+                    <div class="calendar-day ${isToday ? 'today' : ''}">
                         <div class="calendar-day-header">
-                            ${days[index]}<br>
-                            ${date.getDate()}/${date.getMonth() + 1}
+                            <span class="calendar-day-name">${days[index]}${isToday ? ' (Today)' : ''}</span>
+                            <span class="calendar-day-date">${date.getDate()}/${date.getMonth() + 1}</span>
                         </div>
                         ${dayTasks.map(task => `
-                            <div class="calendar-task">
+                            <div class="calendar-task" onclick="editTask(${task.id})">
                                 <div class="calendar-task-name">${task.name}</div>
                                 <div class="calendar-task-time">${task.time} min</div>
                             </div>
                         `).join('')}
+                        ${dayTasks.length > 0 ? `
+                            <div class="calendar-day-summary">
+                                ${dayTasks.length} task${dayTasks.length > 1 ? 's' : ''} • ${totalTime} min total
+                            </div>
+                        ` : '<div style="color: #999; font-size: 0.9em; padding: 5px 0;">No tasks scheduled</div>'}
                     </div>
                 `;
             }).join('');
@@ -668,7 +861,7 @@
             if (unscheduledTasks.length > 0) {
                 unscheduledSection.style.display = 'block';
                 unscheduledList.innerHTML = unscheduledTasks.map(task => `
-                    <div class="unscheduled-task">
+                    <div class="unscheduled-task" onclick="editTask(${task.id})" style="cursor: pointer;">
                         <strong>${task.name}</strong> - ${task.time} min
                     </div>
                 `).join('');
